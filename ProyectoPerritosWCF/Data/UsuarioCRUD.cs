@@ -1,4 +1,4 @@
-﻿/// SEMANA 9
+﻿/// SEMANA 10
 /// JOSEPH MAURICIO MONDRAGON MORENO
 /// SISTEMAS COMPUTACIONALES
 
@@ -176,7 +176,7 @@ namespace ProyectoPerritosWCF.Data
         // REGISTRO:
         // Registrar un nuevo usuario.
         // ======================================================
-        public bool RegistrarUsuario(UsuarioCRUDModel usuario)
+        public int RegistrarUsuario(UsuarioCRUDModel usuario)
         {
             // Objeto para acceder a la conexión con la base de datos.
             ConexionBD conexionBD =
@@ -235,8 +235,19 @@ namespace ProyectoPerritosWCF.Data
                 int filasAfectadas =
                     comando.ExecuteNonQuery();
 
-                // Regresar verdadero si se insertó un registro.
-                return filasAfectadas > 0;
+                // Verificar si el registro fue creado correctamente.
+                if (filasAfectadas > 0)
+                {
+                    // Devolver el ID generado automáticamente
+                    // por MySQL.
+                    return Convert.ToInt32(
+                        comando.LastInsertedId);
+                }
+
+                // Si ocurrió algún problema,
+                // devolver cero.
+                return 0;
+
             }
         }
 
@@ -386,17 +397,6 @@ namespace ProyectoPerritosWCF.Data
                 return filasAfectadas > 0;
             }
         }
-
-        // ======================================================
-        // BITÁCORA:
-        // Registra el movimiento realizado en el CRUD.
-        // ======================================================
-        public bool RegistrarMovimientoBitacora(
-            int idUsuarioAfectado,
-            string tipoMovimiento)
-        {
-            // IMPLEMENTACIÓN PENDIENTE.
-            return false;
-        }
+ 
     }
 }

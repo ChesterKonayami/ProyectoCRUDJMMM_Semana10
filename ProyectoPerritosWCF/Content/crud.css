@@ -1,0 +1,433 @@
+﻿/*======================================================
+    SEMANA 10
+    JOSEPH MAURICIO MONDRAGON MORENO
+    SISTEMAS COMPUTACIONALES
+======================================================*/
+
+
+/*==========================
+    Títulos Generales
+==========================*/
+
+h2 {
+    margin-bottom: 10px;
+}
+
+h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+h4 {
+    margin: 0;
+}
+
+
+/*==========================
+    Contenedor Principal
+==========================*/
+
+.contenedor-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/*==========================
+    Fila Superior
+==========================*/
+
+.fila-superior {
+    display: grid;
+    grid-template-columns: 0.85fr 1.1fr 1.1fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+/*==========================
+    Columnas
+==========================*/
+
+.columna-izquierda {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.columna-central,
+.columna-derecha {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+    .columna-central .card,
+    .columna-derecha .card,
+    .columna-izquierda .card {
+        margin-bottom: 0;
+    }
+
+/*==========================
+    Fila Inferior
+==========================*/
+
+.fila-inferior {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+    .fila-inferior > .card:first-child {
+        width: fit-content;
+        min-width: 700px;
+    }
+
+
+/*==========================
+    Tarjetas (Cards)
+==========================*/
+
+.card {
+    background: #eef1f4;
+    border: 1px solid #cfd4da;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+}
+
+    .card h4 {
+        margin: -18px -18px 18px -18px;
+        padding: 12px 18px;
+        background-color: #0d6efd;
+        color: white;
+        border-bottom: 1px solid #0b5ed7;
+        border-radius: 10px 10px 0 0;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+
+/*==========================
+    Campos de Captura
+==========================*/
+
+/* Estilo general de todos los controles */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    max-width: 320px;
+    padding: 8px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+/* Forzar ancho completo en contenedores específicos */
+.grupo-campo input,
+.grupo-campo select {
+    width: 100%;
+    max-width: none;
+}
+
+/* Campo de búsqueda (ID) */
+#txtID {
+    width: 100%;
+    max-width: 180px;
+}
+
+/* Campo Edad */
+#txtEdad {
+    width: 170px;
+}
+
+/* Campos principales del formulario */
+#txtNombre,
+#Usuario_APELLIDO_PATERNO,
+#Usuario_APELLIDO_MATERNO,
+#cmbGenero,
+#txtEmail,
+#txtConfirmarEmail,
+#txtPassword,
+#txtConfirmarPassword {
+    width: 100%;
+    max-width: 100%;
+}
+
+
+/*==========================
+    Grupos y Validaciones
+==========================*/
+
+.grupo-campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+    .grupo-campo label {
+        margin-bottom: 6px;
+        font-weight: 700;
+        color: #212529;
+    }
+
+/* Mensajes de validación */
+.mensaje-error {
+    color: #dc3545;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+
+/*==========================
+    Botón Consultar
+==========================*/
+
+.fila-consulta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+    margin-bottom: 12px;
+}
+
+.btn-consultar {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s;
+}
+
+    .btn-consultar:hover {
+        background-color: #0b5ed7;
+    }
+
+
+/*==========================
+    Botones CRUD
+==========================*/
+.botones-operaciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+    .botones-operaciones button {
+        width: 100%;
+        height: 42px;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+        .botones-operaciones button:hover {
+            opacity: .85;
+        }
+/* Registrar */
+.btn-registrar {
+    background-color: #198754;
+    color: white;
+}
+
+/* Actualizar */
+.btn-actualizar {
+    background-color: #ffc107;
+    color: black;
+}
+
+/* Eliminar */
+.btn-eliminar {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Limpiar */
+.btn-limpiar {
+    background-color: #6c757d;
+    color: white;
+}
+
+
+/*==========================
+    Movimiento Realizado
+==========================*/
+
+.movimiento-realizado {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+}
+
+.titulo-movimiento {
+    margin: -18px -18px 18px -18px;
+    padding: 12px 18px;
+    background-color: #0d6efd;
+    color: white;
+    border-radius: 10px 10px 0 0;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.campo-movimiento {
+    display: flex;
+    flex-direction: column;
+}
+
+    .campo-movimiento label {
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+.txt-solo-lectura {
+    width: 170px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+    outline: none;
+    cursor: default;
+}
+
+    .txt-solo-lectura:focus {
+        outline: none;
+        border-bottom: 1px solid #6c757d;
+    }
+
+
+/*==========================
+    Tipos de Movimiento
+==========================*/
+
+/* Consulta */
+.movimiento-consulta {
+    background-color: #e7f1ff;
+    border: 1px solid #9ec5fe;
+    color: #0a58ca;
+}
+
+/* Registro */
+.movimiento-registrar {
+    background-color: #e8f5e9;
+    border: 1px solid #81c784;
+    color: #2e7d32;
+}
+
+/* Actualización */
+.movimiento-actualizar {
+    background-color: #e8f4fd;
+    border: 1px solid #90caf9;
+    color: #1565c0;
+}
+
+/* Sin cambios */
+.movimiento-sin-cambios {
+    background-color: #fff3cd;
+    border: 1px solid #ffd54f;
+    color: #b26a00;
+}
+
+/* Eliminación */
+.movimiento-eliminar {
+    background-color: #fdecea;
+    border: 1px solid #ef9a9a;
+    color: #c62828;
+}
+
+
+/*==========================
+    Tabla de Usuarios
+==========================*/
+
+.fila-inferior table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+    background-color: white;
+    table-layout: fixed;
+    text-align: center;
+}
+
+.fila-inferior th {
+    background-color: #0d6efd;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.fila-inferior td {
+    padding: 10px 12px;
+    text-align: center;
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 14px;
+}
+
+/* Efectos y Estructura de Filas */
+
+.fila-inferior tbody tr:nth-child(even) {
+    background-color: #d6d8db;
+}
+
+.fila-inferior tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+.fila-inferior tbody tr:hover {
+    background-color: #dbeafe;
+}
+
+
+/*==========================
+    Ancho de Columnas (Tabla)
+==========================*/
+
+.fila-inferior th:nth-child(1),
+.fila-inferior td:nth-child(1) {
+    width: 8%;
+}
+
+.fila-inferior th:nth-child(2),
+.fila-inferior td:nth-child(2) {
+    width: 18%;
+}
+
+.fila-inferior th:nth-child(3),
+.fila-inferior td:nth-child(3) {
+    width: 16%;
+}
+
+.fila-inferior th:nth-child(4),
+.fila-inferior td:nth-child(4) {
+    width: 16%;
+}
+
+.fila-inferior th:nth-child(5),
+.fila-inferior td:nth-child(5) {
+    width: 8%;
+}
+
+.fila-inferior th:nth-child(6),
+.fila-inferior td:nth-child(6) {
+    width: 14%;
+}
+
+.fila-inferior th:nth-child(7),
+.fila-inferior td:nth-child(7) {
+    width: 20%;
+}

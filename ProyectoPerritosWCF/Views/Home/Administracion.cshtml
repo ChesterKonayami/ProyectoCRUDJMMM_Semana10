@@ -1,419 +1,446 @@
-﻿<!--SEMANA 9
+﻿<!--SEMANA 10
 JOSEPH MAURICIO MONDRAGON MORENO
 SISTEMAS COMPUTACIONALES-->
+<!--=========================================
+    Modelo utilizado por la vista
+==========================================-->
 
 @model ProyectoPerritosWCF.Models.AdministracionViewModel
 @{
     ViewBag.Title = "Administración";
 }
 
-<!-- Panel de Administración -->
+<link href="~/Content/crud.css" rel="stylesheet" />
 
 <h2>Panel de Administración de Usuarios</h2>
-
+<p>
+    <strong>Administrador:</strong>
+    @ViewBag.Administrador
+</p>
 <hr />
 
-@using (Html.BeginForm(
-    "Administracion",
-    "Home",
-    FormMethod.Post))
+@using (Html.BeginForm("Administracion", "CRUD", FormMethod.Post))
 {
+    <!--=========================================
+        Funciones JavaScript
+    ==========================================-->
+
     <script>
 
+
+        //=========================================
+        // Limpieza de controles al iniciar
+        //=========================================
+
         // Limpia un TextBox cuando su valor inicial es 0.
+
         function limpiarSiEsCero(idControl) {
             var control = document.getElementById(idControl);
-
             if (control && control.value === "0") {
                 control.value = "";
             }
         }
 
+        //=========================================
+        // Evento de carga de la página
+        //=========================================
+
         // Se ejecuta al cargar la página.
         window.onload = function () {
-            // Limpiar los campos numéricos.
-            limpiarSiEsCero("txtID");
-            limpiarSiEsCero("txtEdad");
+            var txtId = document.getElementById("txtID");
+            var txtEdad = document.getElementById("txtEdad");
+
+            if (txtId && (txtId.value === "0" || txtId.value === "")) {
+                limpiarSiEsCero("txtID");
+            }
+            if (txtEdad && (txtEdad.value === "0" || txtEdad.value === "")) {
+                limpiarSiEsCero("txtEdad");
+            }
+
+            // Solo permitir números en la Edad
+            var edadInput = document.getElementById("txtEdad");
+            if (edadInput) {
+                edadInput.addEventListener("input", function () {
+                    this.value = this.value.replace(/[^0-9]/g, "");
+                });
+            }
         };
 
-        // Solo permitir números en la Edad.
-        document.getElementById("txtEdad")
-            .addEventListener("input", function () {
-                this.value =
-                    this.value.replace(/[^0-9]/g, "");
-            });
+        //=========================================
+        // Confirmación de eliminación
+        //=========================================
 
+        // Solicita la confirmación antes de eliminar un registro.
+        function confirmarEliminacion() {
+            var id = document.getElementById("txtID").value.trim();
+            var nombre = document.getElementById("txtNombre").value.trim();
+
+            if (id === "" || nombre === "") {
+                alert("Primero debe consultar un usuario antes de eliminarlo.");
+                return false;
+            }
+
+            return confirm(
+                "¿Está seguro de eliminar el siguiente usuario?\n\n" +
+                "ID: " + id + "\n" +
+                "Nombre: " + nombre + "\n\n" +
+                "Esta acción no podrá deshacerse.");
+        }
     </script>
 
-    <table style="width:100%;">
+    <!--=========================================
+        Fila Superior
+    ==========================================-->
 
-        <tr>
+    <div class="fila-inferior">
 
-            <!-- =============== -->
-            <!-- Formulario CRUD -->
-            <!-- =============== -->
+        <div class="card">
+            <h4 class="titulo-movimiento">Estado del Sistema</h4>
+            <div class="movimiento-realizado">
+                <div class="campo-movimiento">
+                    <label>Movimiento realizado:</label>
+                    @Html.TextBoxFor(model => model.Movimiento,
+                                             new
+                                             {
+                                                 id = "txtMovimiento",
+                                                 @class = "txt-solo-lectura",
+                                                 @readonly = "readonly"
+                                             })
+                </div>
+                <div class="campo-movimiento">
+                    <label>Fecha:</label>
+                    @Html.TextBoxFor(model => model.Fecha,
+                                            new
+                                            {
+                                                id = "txtFecha",
+                                                @class = "txt-solo-lectura",
+                                                @readonly = "readonly"
+                                            })
+                </div>
+                <div class="campo-movimiento">
+                    <label>Hora:</label>
+                    @Html.TextBoxFor(model => model.Hora,
+                                            new
+                                            {
+                                                id = "txtHora",
+                                                @class = "txt-solo-lectura",
+                                                @readonly = "readonly"
+                                            })
+                </div>
+            </div>
+        </div>
 
-            <td style="width:40%; vertical-align:top;">
 
-                <h3>Formulario de Usuario</h3>
+        <!--=========================================
+            Contenedor Principal del Formulario
+        ==========================================-->
 
-                <!-- Datos de búsqueda-->
-                <p>
-                    <asp:Label runat="server" Text="Label"></asp:Label>
-                    <asp:TextBox runat="server"></asp:TextBox>
+        <div class="contenedor-principal">
 
-                    <label>ID:</label><br />
+            <!--=========================================
+                Fila Superior
+            ==========================================-->
 
-                    @Html.TextBoxFor(
-                            model => model.Usuario.ID_USUARIO,
-                            new
+            <div class="fila-superior">
+
+                <!--=========================================
+                    Columna Izquierda
+                    - Consulta por ID
+                    - Operaciones CRUD
+                ==========================================-->
+
+                <div class="columna-izquierda">
+                    <div class="card">
+                        <div class="seccion-formulario">
+
+                            <!--=========================================
+                                Consulta de Usuarios
+                            ==========================================-->
+                            <h4>Consultar por ID</h4>
+                            <label>ID del Usuario</label>
+                            <div class="fila-consulta">
+                                @Html.TextBoxFor(model => model.Usuario.ID_USUARIO,
+                                                                             new
+                                                                             {
+                                                                                 id = "txtID",
+                                                                                 placeholder = "Ingrese el ID",
+                                                                                 autocomplete = "off"
+                                                                             })
+                                <button type="submit"
+                                        name="accion"
+                                        value="Consultar"
+                                        class="btn-consultar">
+                                    Consultar
+                                </button>
+                            </div>
+                            @if (ViewBag.ErrorID != null)
                             {
-                                 id = "txtID",
-                                 placeholder = "Ingrese el ID del usuario",
-                                 autocomplete = "off"
-                            })
-
-                    <button type="submit"
-                            name="accion"
-                            value="Consultar">
-                        Consultar
-                    </button>
-
-                    <br />
-
-                    @if (ViewBag.ErrorID != null)
-                    {
-                        <span style="color:red;">
-                            @ViewBag.ErrorID
-                        </span>
-                    }
-
-
-
-                </p>
-
-                <!-- Datos personales-->
-                <p>
-                    <label>Nombre:</label><br />
-
-                    @Html.TextBoxFor(
-                            model => model.Usuario.NOMBRE,
-                            new
-                            {
-                                @class = "form-control",
-                                placeholder = "Ingrese el nombre",
-                                maxlength = "50",
-                                autocomplete = "off"
-                            })
-                    <br />
-
-                    @if (ViewBag.ErrorNombre != null)
-                    {
-                        <span style="color:red;">
-                            @ViewBag.ErrorNombre
-                        </span>
-                    }
-                </p>
-
-                <p>
-                    <label>Apellido Paterno:</label><br />
-
-                    @Html.TextBoxFor(
-                         model => model.Usuario.APELLIDO_PATERNO,
-                         new
-                         {
-                             @class = "form-control",
-                             placeholder = "Ingrese el apellido paterno",
-                             maxlength = "50",
-                             autocomplete = "off"
-                         })
-                    <br />
-
-                    @if (ViewBag.ErrorApellidoPaterno != null)
-                    {
-                        <span style="color:red;">
-                            @ViewBag.ErrorApellidoPaterno
-                        </span>
-                    }
-                </p>
-
-
-                <p>
-                    <label>Apellido Materno:</label><br />
-                    @Html.TextBoxFor(
-                            model => model.Usuario.APELLIDO_MATERNO,
-                            new
-                            {
-                                @class = "form-control",
-                                placeholder = "Ingrese el apellido materno",
-                                maxlength = "50",
-                                autocomplete = "off"
-                            })
-                    <br />
-
-                    @if (ViewBag.ErrorApellidoMaterno != null)
-                    {
-                        <span style="color:red;">
-                            @ViewBag.ErrorApellidoMaterno
-                        </span>
-                    }
-                </p>
-
-                <p>
-                    <label>Edad:</label><br />
-
-                    @Html.TextBoxFor(
-                        model => model.Usuario.EDAD,
-                        new
-                        {
-                            id = "txtEdad",
-                            placeholder = "Ingrese la edad",
-                            maxlength = "3",
-                            autocomplete = "off"
-                        })
-                    <br />
-
-                    @if (ViewBag.ErrorEdad != null)
-                    {
-                        <span style="color:red;">
-                            @ViewBag.ErrorEdad
-                        </span>
-                    }
-                </p>
-
-                <p>
-                    <label>Género:</label><br />
-
-                    @Html.DropDownListFor(
-                        model => model.Usuario.GENERO,
-                        new List<SelectListItem>
-                        {
-                            new SelectListItem
-                            {
-                                Text = "Seleccione un género",
-                                Value = ""
-                            },
-
-                            new SelectListItem
-                            {
-                                Text = "Masculino",
-                                Value = "Masculino"
-                            },
-
-                            new SelectListItem
-                            {
-                                Text = "Femenino",
-                                Value = "Femenino"
+                                <span class="mensaje-error">@ViewBag.ErrorID</span>
                             }
+                        </div>
+                    </div>
 
-                        },
-                        new
-                        {
-                            id = "cmbGenero",
-                        })
+                    <!--=========================================
+                     Botones de Operación
+                    ==========================================-->
+                    <div class="card">
+                        <div class="seccion-formulario">
+                            <h4>Operaciones</h4>
+                            <div class="botones-operaciones">
+                                <button type="submit"
+                                        name="accion"
+                                        value="Registrar"
+                                        class="btn-registrar">
+                                    Registrar
+                                </button>
 
-                    <br />
+                                <button type="submit"
+                                        name="accion"
+                                        value="Actualizar"
+                                        class="btn-actualizar">
+                                    Actualizar
+                                </button>
 
-                    @if (ViewBag.ErrorGenero != null)
-                    {
-                        <span style="color:red;">
-                            @ViewBag.ErrorGenero
-                        </span>
-                    }
+                                <button type="submit"
+                                        name="accion"
+                                        value="Eliminar"
+                                        class="btn-eliminar"
+                                        onclick="return confirmarEliminacion();">
+                                    Eliminar
+                                </button>
 
-                </p>
+                                <button type="submit"
+                                        name="accion"
+                                        value="Limpiar"
+                                        class="btn-limpiar">
+                                    Limpiar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                <!-- Datos de acceso-->
-                <p>
-                    <label>Email:</label><br />
+                <!--=========================================
+                    Columna Central
+                    Datos Personales
+                ==========================================-->
 
-                    @Html.TextBoxFor(
-                        model => model.Usuario.EMAIL,
-                        new
-                        {
-                            id = "txtEmail",
-                            type = "email",
-                            placeholder = "Ingrese el correo electrónico",
-                            maxlength = "100",
-                            autocomplete = "off"
-                        })
-                    <br />
+                <div class="columna-central">
+                    <div class="card">
+                        <div class="seccion-formulario">
+                            <h4>Datos Personales</h4>
 
-                    @if (ViewBag.ErrorEmail != null)
-                    {
-                        <span style="color:red;">
-                            @ViewBag.ErrorEmail
-                        </span>
-                    }
-                </p>
+                            <div class="grupo-campo">
+                                <label>Nombre</label>
+                                @Html.TextBoxFor(model => model.Usuario.NOMBRE,
+                                                                       new
+                                                                       {
+                                                                           id = "txtNombre",
+                                                                           @class = "form-control",
+                                                                           placeholder = "Ingrese el nombre",
+                                                                           maxlength = "50",
+                                                                           autocomplete = "off"
+                                                                       })
+                                @if (ViewBag.ErrorNombre != null)
+                                {
+                                    <span class="mensaje-error">@ViewBag.ErrorNombre</span>
+                                }
+                            </div>
 
-                <p>
-                    <label>Confirmar Email:</label><br />
-                    @Html.TextBoxFor(
-                         model => model.Usuario.CONFIRMAR_EMAIL,
-                         new
-                         {
-                             id = "txtConfirmarEmail",
-                             type = "email",
-                             placeholder = "Confirme el correo electrónico",
-                             maxlength = "100",
-                             autocomplete = "off"
-                         })
+                            <div class="grupo-campo">
+                                <label>Apellido Paterno</label>
+                                @Html.TextBoxFor(model => model.Usuario.APELLIDO_PATERNO,
+                                                                   new
+                                                                   {
+                                                                       @class = "form-control",
+                                                                       placeholder = "Ingrese el apellido paterno",
+                                                                       maxlength = "50",
+                                                                       autocomplete = "off"
+                                                                   })
+                                @if (ViewBag.ErrorApellidoPaterno != null)
+                                {
+                                    <span class="mensaje-error">@ViewBag.ErrorApellidoPaterno</span>
+                                }
+                            </div>
 
-                    <br />
+                            <div class="grupo-campo">
+                                <label>Apellido Materno</label>
+                                @Html.TextBoxFor(model => model.Usuario.APELLIDO_MATERNO,
+                                                                  new
+                                                                  {
+                                                                      @class = "form-control",
+                                                                      placeholder = "Ingrese el apellido materno",
+                                                                      maxlength = "50",
+                                                                      autocomplete = "off"
+                                                                  })
+                                @if (ViewBag.ErrorApellidoMaterno != null)
+                                {
+                                    <span class="mensaje-error">@ViewBag.ErrorApellidoMaterno</span>
+                                }
+                            </div>
 
-                    @if (ViewBag.ErrorConfirmarEmail != null)
-                    {
-                        <span style="color:red;">
-                            @ViewBag.ErrorConfirmarEmail
-                        </span>
-                    }
+                            <div class="grupo-campo">
+                                <label>Edad</label>
+                                @Html.TextBoxFor(model => model.Usuario.EDAD,
+                                                                  new
+                                                                  {
+                                                                      id = "txtEdad",
+                                                                      placeholder = "Ingrese la edad",
+                                                                      maxlength = "3",
+                                                                      autocomplete = "off"
+                                                                  })
+                                @if (ViewBag.ErrorEdad != null)
+                                {
+                                    <span class="mensaje-error">@ViewBag.ErrorEdad</span>
+                                }
+                            </div>
 
-                </p>
+                            <div class="grupo-campo">
+                                <label>Género</label>
+                                @Html.DropDownListFor(model => model.Usuario.GENERO,
+                                                                 new List<SelectListItem>
+                                                                 {
+                                new SelectListItem { Text = "Seleccione un género", Value = "" },
+                                new SelectListItem { Text = "Masculino", Value = "Masculino" },
+                                new SelectListItem { Text = "Femenino", Value = "Femenino" }
+}, new { id = "cmbGenero", @class = "form-control" })
+                                @if (ViewBag.ErrorGenero != null)
+                                {
+                                    <span class="mensaje-error">@ViewBag.ErrorGenero</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                <p>
-                    <label>Contraseña:</label><br />
+                <!--=========================================
+                    Columna Derecha
+                    Datos de la Cuenta
+                ==========================================-->
 
-                    @Html.PasswordFor(
-                        model => model.Usuario.PASSWORD,
-                        new
-                        {
-                            id = "txtPassword",
-                            placeholder = "Ingrese la contraseña",
-                            maxlength = "50",
-                            autocomplete = "new-password"
-                        })
+                <div class="columna-derecha">
+                    <div class="card">
+                        <div class="seccion-formulario">
+                            <h4>Datos de Cuenta</h4>
 
-                    <br />
+                            <div class="grupo-campo">
+                                <label>Email</label>
+                                @Html.TextBoxFor(model => model.Usuario.EMAIL,
+                                                              new
+                                                              {
+                                                                  id = "txtEmail",
+                                                                  type = "email",
+                                                                  placeholder = "Ingrese el correo electrónico",
+                                                                  maxlength = "100",
+                                                                  autocomplete = "off"
+                                                              })
+                                @if (ViewBag.ErrorEmail != null)
+                                {
+                                    <span class="mensaje-error">@ViewBag.ErrorEmail</span>
+                                }
+                            </div>
 
-                    @if (ViewBag.ErrorPassword != null)
-                    {
-                        <span style="color:red;">
-                            @ViewBag.ErrorPassword
-                        </span>
-                    }
+                            <div class="grupo-campo">
+                                <label>Confirmar Email</label>
+                                @Html.TextBoxFor(model => model.Usuario.CONFIRMAR_EMAIL,
+                                                        new
+                                                        {
+                                                            id = "txtConfirmarEmail",
+                                                            type = "email",
+                                                            placeholder = "Confirme el correo electrónico",
+                                                            maxlength = "100",
+                                                            autocomplete = "off"
+                                                        })
+                                @if (ViewBag.ErrorConfirmarEmail != null)
+                                {
+                                    <span class="mensaje-error">@ViewBag.ErrorConfirmarEmail</span>
+                                }
+                            </div>
 
-                </p>
+                            <div class="grupo-campo">
+                                <label>Contraseña</label>
+                                @Html.PasswordFor(model => model.Usuario.PASSWORD,
+                                                         new
+                                                         {
+                                                             id = "txtPassword",
+                                                             placeholder = "Ingrese la contraseña",
+                                                             maxlength = "50",
+                                                             autocomplete = "new-password"
+                                                         })
+                                @if (ViewBag.ErrorPassword != null)
+                                {
+                                    <span class="mensaje-error">@ViewBag.ErrorPassword</span>
+                                }
+                            </div>
 
-                <p>
-                    <label>Confirmar Contraseña:</label><br />
-
-                    @Html.PasswordFor(
-                        model => model.Usuario.CONFIRMAR_PASSWORD,
-                        new
-                        {
-                            id = "txtConfirmarPassword",
-                            placeholder = "Confirme la contraseña",
-                            maxlength = "50",
-                            autocomplete = "new-password"
-                        })
-
-                    <br />
-
-                    @if (ViewBag.ErrorConfirmarPassword != null)
-                    {
-                        <span style="color:red;">
-                            @ViewBag.ErrorConfirmarPassword
-                        </span>
-                    }
-
-                </p>
-
-                <!-- Botones del CRUD-->
-
-                <button type="submit"
-                        name="accion"
-                        value="Registrar">
-                    Registrar
-                </button>
-                <br />
-
-                <br />
-                <button type="submit"
-                        name="accion"
-                        value="Actualizar">
-                    Actualizar
-                </button>
-                <br />
-
-                @if (ViewBag.MensajeActualizar != null)
-                {
-                    <span style="color:blue;">
-                        @ViewBag.MensajeActualizar
-                    </span>
-                }
-
-                <br />
-                <button type="submit"
-                        name="accion"
-                        value="Eliminar">
-                    Eliminar
-                </button>
-                <br />
-
-                <br />
-                <button type="submit"
-                        name="accion"
-                        value="Limpiar">
-                    Limpiar
-                </button>
-
-            </td>
+                            <div class="grupo-campo">
+                                <label>Confirmar Contraseña</label>
+                                @Html.PasswordFor(model => model.Usuario.CONFIRMAR_PASSWORD,
+                                                         new
+                                                         {
+                                                             id = "txtConfirmarPassword",
+                                                             placeholder = "Confirme la contraseña",
+                                                             maxlength = "50",
+                                                             autocomplete = "new-password"
+                                                         })
+                                @if (ViewBag.ErrorConfirmarPassword != null)
+                                {
+                                    <span class="mensaje-error">@ViewBag.ErrorConfirmarPassword</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
 
-            <!-- Información y tabla-->
+            <!--=========================================
+                Usuarios Registrados
+            ==========================================-->
+            <div class="card">
+                <h4>Usuarios Registrados</h4>
 
-            <td style="vertical-align:top;">
+                <!--=========================================
+                    Tabla de Usuarios Registrados
+                ==========================================-->
+                <div class="tabla-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Apellido Paterno</th>
+                                <th>Apellido Materno</th>
+                                <th>Edad</th>
+                                <th>Género</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
 
-                <h3>Movimiento realizado</h3>
+                            <!-- Generación dinámica de los registros -->
+                            @if (Model.ListaUsuarios != null)
+                            {
+                                foreach (var item in Model.ListaUsuarios)
+                                {
+                                    <tr>
+                                        <td>@item.ID_USUARIO</td>
+                                        <td>@item.NOMBRE</td>
+                                        <td>@item.APELLIDO_PATERNO</td>
+                                        <td>@item.APELLIDO_MATERNO</td>
+                                        <td>@item.EDAD</td>
+                                        <td>@item.GENERO</td>
+                                        <td>@item.EMAIL</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
-                <p>
-                    <strong>Movimiento:</strong> _____________________
-                    &nbsp;&nbsp;&nbsp;
-
-                    <strong>Fecha:</strong> ____________
-                    &nbsp;&nbsp;&nbsp;
-
-                    <strong>Hora:</strong> ____________
-                </p>
-
-                <hr />
-
-                <h3>Usuarios Registrados</h3>
-
-                <table border="1" style="width:100%; text-align:center;">
-
-                    <!-- Encabezado de la tabla -->
-                    <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Apellido P.</th>
-                        <th>Apellido M.</th>
-                        <th>Edad</th>
-                        <th>Género</th>
-                        <th>Email</th>
-                    </tr>
-
-                    <!-- Registros obtenidos de la base de datos-->
-                    @foreach (var item in Model.ListaUsuarios)
-                    {
-                        <tr>
-                            <td>@item.ID_USUARIO</td>
-                            <td>@item.NOMBRE</td>
-                            <td>@item.APELLIDO_PATERNO</td>
-                            <td>@item.APELLIDO_MATERNO</td>
-                            <td>@item.EDAD</td>
-                            <td>@item.GENERO</td>
-                            <td>@item.EMAIL</td>
-                        </tr>
-                    }
-
-                </table>
-
-            </td>
-
-        </tr>
-
-    </table>
-
+        </div>
+    </div>
 }
+
+

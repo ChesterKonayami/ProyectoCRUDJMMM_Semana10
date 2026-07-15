@@ -1,4 +1,4 @@
-﻿<!-- SEMANA 9                                  -->
+﻿<!-- SEMANA 10                                  -->
 <!-- JOSEPH MAURICIO MONDRAGON MORENO          -->
 <!-- SISTEMAS COMPUTACIONALES                  -->
 
@@ -751,6 +751,583 @@
             Si el usuario no realiza modificaciones, el sistema evita ejecutar
             una actualización innecesaria e informa que no se detectaron
             cambios en el registro.
+        </li>
+
+    </ul>
+
+    <hr />
+    <hr />
+
+    <!-- ========================================= -->
+    <!-- 5.4 OPERACIÓN ELIMINAR -->
+    <!-- ========================================= -->
+
+    <br />
+
+    <h3>5.4 Operación Eliminar</h3>
+
+    <p>
+        La operación <strong>Eliminar</strong> permite retirar un usuario
+        registrado de la base de datos mediante su identificador único (ID).
+        Antes de ejecutar la eliminación, el sistema verifica que el usuario
+        exista y solicita una confirmación para evitar eliminaciones
+        accidentales.
+    </p>
+
+    <p>
+        Como parte del proceso, la información del usuario es consultada antes
+        de eliminar el registro. Esto permite generar el movimiento
+        correspondiente dentro de la bitácora, conservando evidencia de la
+        operación realizada por el administrador.
+    </p>
+
+    <p>
+        Una vez registrada la operación en la bitácora, el sistema elimina el
+        usuario de la base de datos, limpia el formulario y actualiza
+        automáticamente la tabla de usuarios para reflejar los cambios
+        realizados.
+    </p>
+
+    <h4>Flujo de la operación</h4>
+
+<pre>
+              Usuario
+                 │
+                 ▼
+      Ingresa un ID existente
+                 │
+                 ▼
+      Consultar información
+                 │
+                 ▼
+        ¿El usuario existe?
+
+      ┌───────────────┐
+      │      No       │
+      └───────────────┘
+                 │
+                 ▼
+      Mostrar mensaje de error
+
+                 │
+      ┌───────────────┐
+      │      Sí       │
+      └───────────────┘
+                 │
+                 ▼
+           Confirmar eliminación
+                 │
+                 ▼
+        Registrar movimiento
+           en la bitácora
+                 │
+                 ▼
+           Eliminar usuario
+                 │
+                 ▼
+         Actualizar tabla
+</pre>
+
+    <h4>Validaciones implementadas</h4>
+
+    <ul>
+
+        <li>Verificar que el ID haya sido capturado.</li>
+
+        <li>Validar que el ID sea mayor que cero.</li>
+
+        <li>Comprobar que el usuario exista en la base de datos.</li>
+
+        <li>Solicitar confirmación antes de eliminar el registro.</li>
+
+        <li>Registrar el movimiento en la bitácora antes de eliminar al usuario.</li>
+
+        <li>Actualizar automáticamente la tabla de usuarios.</li>
+
+        <li>Limpiar el formulario cuando la operación finaliza correctamente.</li>
+
+    </ul>
+
+    <h4>Decisiones de diseño</h4>
+
+    <ul>
+
+        <li>
+            La eliminación únicamente puede realizarse sobre usuarios
+            previamente registrados en la base de datos.
+        </li>
+
+        <li>
+            Antes de eliminar el registro se solicita una confirmación al
+            administrador para disminuir el riesgo de eliminaciones
+            accidentales.
+        </li>
+
+        <li>
+            El movimiento es registrado en la bitácora antes de eliminar el
+            usuario, permitiendo conservar evidencia de la operación realizada.
+        </li>
+
+        <li>
+            Después de una eliminación exitosa, el formulario se reinicia y la
+            tabla de usuarios refleja inmediatamente los cambios realizados.
+        </li>
+
+    </ul>
+
+    <hr />
+    <hr />
+
+    <!-- ========================================= -->
+    <!-- 5.5 OPERACIÓN LIMPIAR -->
+    <!-- ========================================= -->
+
+    <br />
+
+    <h3>5.5 Operación Limpiar</h3>
+
+    <p>
+        La operación <strong>Limpiar</strong> tiene como finalidad reiniciar el
+        formulario de captura para permitir el inicio de una nueva operación.
+        A diferencia de las demás funciones del módulo administrativo, esta
+        acción no realiza modificaciones sobre la base de datos ni genera
+        registros dentro de la bitácora.
+    </p>
+
+    <p>
+        Al ejecutarse esta operación, todos los campos del formulario vuelven a
+        su estado inicial, eliminando la información capturada previamente y los
+        mensajes de validación mostrados durante la operación anterior. La tabla
+        de usuarios registrados permanece visible y conserva la información
+        existente en la base de datos.
+    </p>
+
+    <p>
+        Esta funcionalidad facilita el cambio entre diferentes operaciones del
+        CRUD, permitiendo que el administrador comience una nueva captura sin
+        necesidad de recargar la página.
+    </p>
+
+    <h4>Flujo de la operación</h4>
+
+<pre>
+            Usuario
+               │
+               ▼
+ Presiona el botón Limpiar
+               │
+               ▼
+     Reiniciar formulario
+               │
+               ▼
+        Limpiar mensajes
+        de validación
+               │
+               ▼
+        Mantener la tabla
+            de usuarios
+               │
+               ▼
+       Formulario listo
+    para una nueva operación
+</pre>
+
+    <h4>Acciones realizadas</h4>
+
+    <ul>
+
+        <li>Restablecer todos los campos del formulario.</li>
+
+        <li>Eliminar los mensajes de validación mostrados en la vista.</li>
+
+        <li>Mantener visible la información de la tabla de usuarios.</li>
+
+        <li>No realizar modificaciones sobre la base de datos.</li>
+
+        <li>No generar registros dentro de la bitácora.</li>
+
+    </ul>
+
+    <h4>Decisiones de diseño</h4>
+
+    <ul>
+
+        <li>
+            La operación únicamente afecta la interfaz del usuario, sin alterar
+            la información almacenada en la base de datos.
+        </li>
+
+        <li>
+            La tabla de usuarios permanece disponible para permitir consultar la
+            información existente sin necesidad de ejecutar nuevamente una
+            búsqueda.
+        </li>
+
+        <li>
+            El formulario vuelve a su estado inicial para facilitar el inicio de
+            una nueva operación del CRUD.
+        </li>
+
+    </ul>
+
+    <hr />
+
+    <hr />
+
+    <!-- ========================================= -->
+    <!-- 5.6 REGISTRO DE MOVIMIENTOS (BITÁCORA) -->
+    <!-- ========================================= -->
+
+    <br />
+
+    <h3>5.6 Registro de Movimientos (Bitácora)</h3>
+
+    <p>
+        Como parte del desarrollo del módulo administrativo, se incorporó un
+        sistema de registro de movimientos (bitácora) con el propósito de
+        conservar evidencia de las operaciones realizadas por el administrador
+        sobre los usuarios registrados en la base de datos.
+    </p>
+
+    <p>
+        Cada vez que se ejecuta correctamente una operación de registro,
+        actualización o eliminación, el sistema genera automáticamente un nuevo
+        registro dentro de la bitácora. Esta información permite conocer qué
+        operación fue realizada, quién la ejecutó y el momento exacto en que
+        ocurrió.
+    </p>
+
+    <p>
+        Para mantener una adecuada organización del proyecto, la lógica
+        relacionada con la bitácora fue separada del CRUD de usuarios mediante
+        clases independientes para el modelo y el acceso a datos, permitiendo
+        reutilizar este mecanismo en futuras funcionalidades del sistema.
+    </p>
+
+    <h4>Información almacenada</h4>
+
+    <ul>
+
+        <li>Identificador del usuario involucrado en la operación.</li>
+
+        <li>Nombre completo del usuario.</li>
+
+        <li>Tipo de movimiento realizado.</li>
+
+        <li>Administrador responsable de la operación.</li>
+
+        <li>Fecha en que se ejecutó el movimiento.</li>
+
+        <li>Hora exacta del registro.</li>
+
+    </ul>
+
+    <h4>Flujo del registro de movimientos</h4>
+
+<pre>
+            Administrador
+                   │
+                   ▼
+       Ejecuta una operación del CRUD
+                   │
+                   ▼
+       Se genera el objeto Bitácora
+                   │
+                   ▼
+        Registrar movimiento
+        en la base de datos
+                   │
+                   ▼
+        Actualizar la tarjeta
+        "Registro de Movimientos"
+                   │
+                   ▼
+        Continuar con la operación
+            correspondiente
+</pre>
+
+    <h4>Componentes involucrados</h4>
+
+    <ul>
+
+        <li>
+            <strong>BitacoraModel:</strong> representa la información que será
+            almacenada para cada movimiento realizado.
+        </li>
+
+        <li>
+            <strong>BitacoraCRUD:</strong> ejecuta las operaciones necesarias
+            para registrar la información dentro de la base de datos.
+        </li>
+
+        <li>
+            <strong>CrearBitacora():</strong> método auxiliar encargado de
+            construir el objeto utilizado para registrar cada movimiento.
+        </li>
+
+        <li>
+            <strong>Vista Administración:</strong> muestra el último movimiento
+            realizado mediante la tarjeta "Registro de Movimientos".
+        </li>
+
+    </ul>
+
+    <h4>Decisiones de diseño</h4>
+
+    <ul>
+
+        <li>
+            La bitácora funciona como un componente independiente del CRUD de
+            usuarios, facilitando su mantenimiento y reutilización.
+        </li>
+
+        <li>
+            El registro del movimiento se realiza automáticamente, evitando que
+            el administrador tenga que capturar información adicional.
+        </li>
+
+        <li>
+            La información mostrada en la tarjeta corresponde únicamente al
+            último movimiento ejecutado durante la sesión de trabajo.
+        </li>
+
+        <li>
+            La separación entre el registro histórico almacenado en la base de
+            datos y la información mostrada en pantalla permite mantener una
+            interfaz sencilla sin perder el historial completo de operaciones.
+        </li>
+
+    </ul>
+
+    <hr />
+
+    <hr />
+
+    <!-- ========================================= -->
+    <!-- 5.7 VALIDACIONES DEL SISTEMA -->
+    <!-- ========================================= -->
+
+    <br />
+
+    <h3>5.7 Validaciones del Sistema</h3>
+
+    <p>
+        Con el propósito de garantizar la integridad de la información
+        almacenada en la base de datos, el sistema incorpora un conjunto de
+        validaciones distribuidas entre la interfaz de usuario y la lógica del
+        servidor. Estas validaciones permiten detectar errores de captura antes
+        de ejecutar cualquier operación sobre los registros.
+    </p>
+
+    <p>
+        Algunas validaciones se realizan mediante JavaScript para ofrecer una
+        respuesta inmediata al usuario durante la captura de la información,
+        mientras que las validaciones principales son ejecutadas desde el
+        controlador, asegurando que los datos sean verificados incluso cuando
+        la información provenga de una fuente distinta al navegador.
+    </p>
+
+    <p>
+        Esta estrategia permite mejorar la experiencia del usuario sin depender
+        exclusivamente de las validaciones del lado del cliente, manteniendo la
+        seguridad y consistencia del sistema.
+    </p>
+
+    <h4>Validaciones implementadas</h4>
+
+    <ul>
+
+        <li>Verificación de la captura del identificador (ID) cuando la operación lo requiere.</li>
+
+        <li>Validación de que el ID sea mayor que cero.</li>
+
+        <li>Comprobación de la existencia del usuario antes de consultar, actualizar o eliminar un registro.</li>
+
+        <li>Validación de los campos obligatorios durante el registro de nuevos usuarios.</li>
+
+        <li>Validación del rango permitido para la edad.</li>
+
+        <li>Validación del formato del correo electrónico.</li>
+
+        <li>Confirmación del correo electrónico cuando es necesario.</li>
+
+        <li>Confirmación de la contraseña antes de almacenarla o modificarla.</li>
+
+        <li>Detección de cambios durante la operación de actualización para evitar modificaciones innecesarias.</li>
+
+        <li>Confirmación antes de eliminar un usuario mediante una ventana de diálogo.</li>
+
+        <li>Restricción de la captura de caracteres no numéricos en el campo Edad mediante JavaScript.</li>
+
+        <li>Limpieza automática de los campos numéricos inicializados con el valor cero.</li>
+
+    </ul>
+
+    <h4>Distribución de las validaciones</h4>
+
+<pre>
+           Usuario
+              │
+              ▼
+     Captura información
+              │
+      ┌───────┴────────┐
+      ▼                ▼
+ JavaScript      CRUDController
+      │                │
+ Validaciones     Validaciones
+ inmediatas       de negocio
+      │                │
+      └───────┬────────┘
+              ▼
+     Información válida
+              │
+              ▼
+      Ejecutar operación
+        correspondiente
+</pre>
+
+    <h4>Decisiones de diseño</h4>
+
+    <ul>
+
+        <li>
+            Las validaciones críticas se realizan en el controlador para evitar
+            depender exclusivamente del navegador.
+        </li>
+
+        <li>
+            Las validaciones implementadas mediante JavaScript tienen como
+            finalidad mejorar la experiencia de captura, reduciendo errores
+            comunes antes del envío del formulario.
+        </li>
+
+        <li>
+            Cada operación del CRUD ejecuta únicamente las validaciones que le
+            corresponden, evitando restricciones innecesarias para el usuario.
+        </li>
+
+        <li>
+            La separación entre validaciones del cliente y del servidor permite
+            mantener un equilibrio entre facilidad de uso y seguridad de la
+            información.
+        </li>
+
+    </ul>
+
+    <hr />
+
+    <hr />
+
+    <!-- ========================================= -->
+    <!-- 5.8 REFACTORIZACIÓN DEL CONTROLADOR -->
+    <!-- ========================================= -->
+
+    <br />
+
+    <h3>5.8 Refactorización del Controlador</h3>
+
+    <p>
+        Conforme el proyecto fue incorporando nuevas funcionalidades, el
+        controlador principal dejó de concentrarse únicamente en el consumo del
+        servicio WCF y comenzó a incluir la lógica correspondiente al módulo de
+        administración de usuarios. Como consecuencia, el archivo
+        <strong>HomeController.cs</strong> incrementó considerablemente su
+        tamaño y complejidad.
+    </p>
+
+    <p>
+        Con el propósito de mejorar la organización del proyecto, se realizó un
+        proceso de refactorización que consistió en separar la lógica del módulo
+        administrativo hacia un nuevo controlador denominado
+        <strong>CRUDController.cs</strong>. De esta manera, el
+        <strong>HomeController</strong> conservó únicamente las funciones
+        relacionadas con el inicio del sistema y el consumo de la API Dog CEO,
+        mientras que el nuevo controlador pasó a concentrar todas las
+        operaciones relacionadas con la administración de usuarios y el registro
+        de movimientos.
+    </p>
+
+    <p>
+        Durante este proceso también se identificaron diversos bloques de código
+        que eran utilizados por varias operaciones del CRUD. Para evitar la
+        duplicación de instrucciones, estos procesos fueron reorganizados en
+        métodos auxiliares reutilizables, permitiendo simplificar la lógica de
+        cada operación.
+    </p>
+
+    <h4>Métodos auxiliares incorporados</h4>
+
+    <ul>
+
+        <li>
+            <strong>VistaAdministracion():</strong> centraliza el retorno de la
+            vista principal junto con la información necesaria para mostrar el
+            formulario y la tabla de usuarios.
+        </li>
+
+        <li>
+            <strong>LimpiarFormulario():</strong> restablece el estado inicial
+            del formulario después de determinadas operaciones del CRUD.
+        </li>
+
+        <li>
+            <strong>CrearBitacora():</strong> construye el objeto utilizado para
+            registrar automáticamente cada movimiento realizado por el
+            administrador.
+        </li>
+
+    </ul>
+
+    <h4>Evolución de la arquitectura</h4>
+
+<pre>
+        Inicio del proyecto
+
+            HomeController
+                  │
+        ┌─────────┴─────────┐
+        │                   │
+        ▼                   ▼
+   Consumo WCF          CRUD Usuarios
+
+
+           Después de la refactorización
+
+        HomeController      CRUDController
+              │                   │
+              ▼                   ▼
+        Consumo WCF        Administración
+                            de Usuarios
+                                 │
+                ┌────────────────┼────────────────┐
+                ▼                ▼                ▼
+        VistaAdministracion() LimpiarFormulario() CrearBitacora()
+</pre>
+
+    <h4>Beneficios obtenidos</h4>
+
+    <ul>
+
+        <li>
+            Separación clara de responsabilidades entre los módulos del sistema.
+        </li>
+
+        <li>
+            Reducción de código duplicado mediante métodos reutilizables.
+        </li>
+
+        <li>
+            Mayor facilidad para localizar y modificar la lógica del CRUD.
+        </li>
+
+        <li>
+            Mejor organización del proyecto conforme aumentó su complejidad.
+        </li>
+
+        <li>
+            Base más sólida para incorporar nuevas funcionalidades sin afectar
+            otros módulos del sistema.
         </li>
 
     </ul>
